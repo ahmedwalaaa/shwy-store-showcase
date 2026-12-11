@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev)
 [![Responsive](https://img.shields.io/badge/Responsive-desktop%20%7C%20tablet%20%7C%20mobile-8B3A1A)](#screenshots)
 
-A full online store for a fictional cold-weather streetwear brand, designed and built from scratch as a demo project for **SHWY Studio**, my web studio.
+A full online store for a fictional cold-weather streetwear brand, designed and built from scratch as a **demo / portfolio project** to show what a modern store for a small clothing brand can look like.
 
 **🔗 Live demo: [shwy-store.vercel.app](https://shwy-store.vercel.app/)**
 
