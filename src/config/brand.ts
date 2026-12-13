@@ -147,8 +147,8 @@ export const brand = {
     aside: "For those who climb, not for the crowd.",
   },
 
-  /** Powers the "next drop" countdown on the home page. */
-  nextDrop: { name: "Arctic 02", date: "2026-11-14T17:00:00Z" },
+  /** Powers the "next drop" countdown on the home page. After `date`, a drop repeats every `everyDays`. */
+  nextDrop: { name: "Arctic 02", date: "2026-11-14T17:00:00Z", everyDays: 28 },
 
   /**
    * Demo mode keeps the checkout from pretending to take real payments.

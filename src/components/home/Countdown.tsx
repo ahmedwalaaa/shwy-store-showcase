@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { nextDropTime } from "@/lib/drop";
 
 const subscribe = (cb: () => void) => {
   const t = window.setInterval(cb, 1000);
@@ -12,10 +13,10 @@ const serverSnapshot = () => 0;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Live countdown. Renders "--" until mounted so server and client markup match. */
-export function Countdown({ target }: { target: string }) {
+export function Countdown({ first, everyDays }: { first: string; everyDays: number }) {
   const now = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const ready = now > 0;
-  const diff = ready ? Math.max(0, Math.floor(new Date(target).getTime() / 1000) - now) : 0;
+  const diff = ready ? Math.floor(nextDropTime(first, everyDays, now * 1000) / 1000) - now : 0;
   const parts = [
     { label: "Days", value: Math.floor(diff / 86400) },
     { label: "Hours", value: Math.floor((diff % 86400) / 3600) },

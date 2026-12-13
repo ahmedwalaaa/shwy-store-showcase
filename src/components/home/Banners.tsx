@@ -26,7 +26,7 @@ export function DropBanner() {
             link 30 minutes before everyone else.
           </p>
           <div className="mt-9">
-            <Countdown target={brand.nextDrop.date} />
+            <Countdown first={brand.nextDrop.date} everyDays={brand.nextDrop.everyDays} />
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href="#newsletter" size="lg">
