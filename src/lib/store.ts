@@ -11,6 +11,12 @@ export interface Store<T> {
   subscribe: (cb: () => void) => () => void;
 }
 
+/** Saved data can be old or edited by hand: a list must still be a list, text must still be text. */
+function sameShape<T>(initial: T, value: unknown): value is T {
+  if (initial === null) return true; // "nothing yet" stores can hold anything
+  return value !== null && typeof value === typeof initial && Array.isArray(value) === Array.isArray(initial);
+}
+
 /**
  * Tiny external store with optional localStorage persistence.
  * - SSR + first client render always use `initial`, so hydration never mismatches.
@@ -26,7 +32,10 @@ export function createStore<T>(initial: T, opts: { key?: string } = {}): Store<T
   const read = (): T => {
     try {
       const raw = window.localStorage.getItem(key!);
-      if (raw != null) return JSON.parse(raw) as T;
+      if (raw != null) {
+        const value: unknown = JSON.parse(raw);
+        if (sameShape(initial, value)) return value;
+      }
     } catch {
       /* storage blocked or corrupt — fall back to the initial value */
     }
@@ -38,7 +47,8 @@ export function createStore<T>(initial: T, opts: { key?: string } = {}): Store<T
     ready = true;
     state = read();
     window.addEventListener("storage", (e) => {
-      if (e.key === key) {
+      // key is null when everything was cleared at once
+      if (e.key === key || e.key === null) {
         state = read();
         emit();
       }
