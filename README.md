@@ -1,5 +1,7 @@
 # shwy, a streetwear store
 
+[![CI](https://github.com/ahmedwalaaa/shwy-store-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedwalaaa/shwy-store-showcase/actions/workflows/ci.yml)
+
 A working online store for a made-up clothing brand, built from scratch with Next.js. It has a shop with filters, product pages you can spin in 3D, a bag, promo codes and a full demo checkout.
 
 **[Open the live store](https://shwy-store.vercel.app/)**
@@ -45,6 +47,12 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+```bash
+npm test
+```
+
+The tests cover prices, promo codes, shipping, filters, search, saved data and the form endpoints. GitHub runs them with a lint check and a full build after every push.
 
 ## What is not real
 
