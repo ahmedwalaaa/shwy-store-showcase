@@ -47,6 +47,11 @@ describe("search", () => {
     expect(searchProducts("   ")).toEqual([]);
   });
 
+  test("accented letters match plain ones", () => {
+    const names = (q: string) => searchProducts(q).map((p) => p.name);
+    expect(names("hoódie")).toEqual(names("hoodie"));
+  });
+
   test("puts a match in the name first", () => {
     expect(searchProducts("hoodie")[0].name.toLowerCase()).toContain("hoodie");
   });

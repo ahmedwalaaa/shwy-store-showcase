@@ -93,7 +93,7 @@ export function completeTheLook(items: Product[], n = 2): Product[] {
   return [...fresh, ...rest].slice(0, n);
 }
 
-const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s]/g, " ");
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9\s]/g, " ");
 
 export function searchProducts(query: string, limit = 24): Product[] {
   const terms = norm(query).split(/\s+/).filter(Boolean);
