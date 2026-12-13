@@ -8,7 +8,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export async function POST(request: Request) {
   let body: { email?: unknown } = {};
   try {
-    body = await request.json();
+    const data: unknown = await request.json();
+    if (data === null || typeof data !== "object") throw new TypeError("Not a form");
+    body = data as typeof body;
   } catch {
     return Response.json({ ok: false, error: "Invalid request body." }, { status: 400 });
   }
